@@ -74,6 +74,69 @@ Execute the test cases:
 python -m unittest discover -s tests -v
 ```
 
+
+## Working Principle
+
+The Semiconductor Device Modelling project uses Python-based mathematical equations to analyse the electrical characteristics of PN-junction diodes and enhancement-mode MOSFETs.
+
+1. Input Parameter Collection
+- Accepts diode voltage, saturation current, ideality factor, and temperature.
+- Accepts MOSFET gate-source voltage, drain-source voltage, threshold voltage, and device parameter.
+- Reads input values from a sample input file.
+
+ 2. PN-Junction Diode Modelling
+- Uses the Shockley diode equation to calculate diode current.
+- Determines the relationship between applied voltage and diode current.
+- Considers saturation current, ideality factor, and thermal voltage.
+
+Shockley Diode Equation:
+
+I = Is [exp(Vd / nVt) - 1]
+
+Where:
+- I = Diode current
+- Is = Reverse saturation current
+- Vd = Applied diode voltage
+- n = Ideality factor
+- Vt = Thermal voltage
+
+3. MOSFET Modelling
+- Uses gate-source voltage and threshold voltage to determine the operating region.
+- Calculates drain current based on the MOSFET operating region.
+- Identifies three operating regions.
+
+Cutoff Region:
+- Occurs when VGS <= Vth.
+- The ideal MOSFET drain current is zero.
+
+Triode Region:
+- Occurs when VGS > Vth and VDS < VGS - Vth.
+- The MOSFET operates in the linear region.
+
+Saturation Region:
+- Occurs when VGS > Vth and VDS >= VGS - Vth.
+- The MOSFET operates in the saturation region.
+
+ 4. Data Processing
+- Validates all input parameters.
+- Performs diode and MOSFET calculations.
+- Determines device operating conditions.
+- Organizes calculated values into structured results.
+
+ 5. Output Generation
+- Displays diode current in amperes and milliamperes.
+- Displays MOSFET drain current.
+- Identifies the MOSFET operating region.
+- Saves the simulation results in sample_output.txt.
+
+ 6. Testing and Verification
+- Uses Python Unittest to verify mathematical calculations.
+- Tests diode current at zero and forward voltage.
+- Tests MOSFET cutoff, triode, and saturation conditions.
+
+ 7. Final Result
+The system provides a basic software-based analysis of semiconductor device characteristics. It helps users understand diode behaviour, MOSFET operating regions, and fundamental semiconductor modelling concepts using Python.
+
 ## Sample Results
 
 ### Diode Analysis
