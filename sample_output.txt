@@ -1,0 +1,14 @@
+
+SEMICONDUCTOR DEVICE MODELLING RESULTS
+--------------------------------------
+
+PN-JUNCTION DIODE
+Diode Current: 0.000019 A
+Diode Current: 0.0190 mA
+
+MOSFET ANALYSIS
+Drain Current: 0.004500 A
+Drain Current: 4.5000 mA
+Operating Region: Saturation
+
+Results saved successfully.
